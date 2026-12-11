@@ -10,9 +10,9 @@
   
 </title>
 
-  <link rel="stylesheet" href="css/style.css" type="text/css" />
+  <link rel="stylesheet" href="css/style.css" type="text/css">
 
-  <link rel="stylesheet" href="css/common.css" type="text/css" />
+  <link rel="stylesheet" href="css/common.css" type="text/css">
 
 <script type="text/javascript">
   pathId = "README";
@@ -27,6 +27,8 @@
 
   </head>
   <body>
+    <div id="main_progress" aria-hidden="true"></div>
+
     <div class="nav_wrap">
       <iframe id="nav" src="class_list.html?1"></iframe>
       <div id="resizer"></div>
@@ -57,63 +59,74 @@
         <div class="clear"></div>
       </div>
 
-      <div id="content"><div id='filecontents'>
-<h1 id="label-wikk_password">wikk_password</h1>
-<ul><li>
-<p>Docs :: <a href="https://wikarekare.github.io/wikk_password">wikarekare.github.io/wikk_password</a>/</p>
-</li><li>
-<p>Source :: <a href="https://github.com/wikarekare/wikk_password">github.com/wikarekare/wikk_password</a></p>
-</li><li>
-<p>Gem :: <a href="https://rubygems.org/gems/wikk_password">rubygems.org/gems/wikk_password</a></p>
-</li></ul>
+      <div id="content"><div id='filecontents'><h1 id="wikk_password">wikk_password</h1>
+<dl>
+<dt>* Docs </dt>
+<dd><p><a href="https://wikarekare.github.io/wikk_password/">https://wikarekare.github.io/wikk_password/</a></p></dd>
+<dt>* Source </dt>
+<dd><p><a href="https://github.com/wikarekare/wikk_password">https://github.com/wikarekare/wikk_password</a></p></dd>
+<dt>* Gem </dt>
+<dd><p><a href="https://rubygems.org/gems/wikk_password">https://rubygems.org/gems/wikk_password</a></p></dd>
+</dl>
+<h2 id="DESCRIPTION_">DESCRIPTION:</h2>
+<p>Transition gem to deal with older password files for simple checks while testing.</p>
+<p>There is no locking, so it doesn't work with parallel writes. The usecase is for lots of reads, where the underlying test password files rarely change. Write is just there to make sure the test password file format is not corrupted by manual edits.</p>
+<p>Reads/writes password file entries of format user:password and provides tests for password validity.
+Works with standard unix password types, clear text for testing, and decryptable AES_256_CBC.</p>
+<h2 id="FEATURES_PROBLEMS_">FEATURES/PROBLEMS:</h2>
+<p>*Should have locking around the changes to the password file, but haven't gotten around to the Lockfile gem yet.</p>
+<h2 id="SYNOPSIS_">SYNOPSIS:</h2>
+<p>conf = WIKK::Configuration.new('test.js')</p>
+<pre class="code ruby"><code class="ruby">require &#39;wikk_password&#39;
+require &#39;wikk_configuration
 
-<h2 id="label-DESCRIPTION-3A">DESCRIPTION:</h2>
-
-<p>Reads/writes password file entries of format user:password and provides tests for password validity. Works with standard unix password types, clear text for testing, and decryptable AES_256_CBC.</p>
-
-<h2 id="label-FEATURES-2FPROBLEMS-3A">FEATURES/PROBLEMS:</h2>
-
-<p>*Should have locking around the changes to the password file, but haven&#39;t gotten around to the Lockfile gem yet.</p>
-
-<h2 id="label-SYNOPSIS-3A">SYNOPSIS:</h2>
-
-<p>conf = WIKK::Configuration.new(&#39;test.js&#39;) “` require &#39;wikk_password&#39; require &#39;wikk_configuration</p>
-
-<p>rachel = WIKK::Password.new(&#39;rachel&#39;, conf) <code> ###Sample password file entry </code> rob:$aes256$cxpzz9BMCOvyqfyngashHA==$Z9qOyqgMa4V7ffnI0NOjIhPv+ObAfhC0vyNPXoR5bbw= <code> ###Sample Configuration file (or equivalent Ruby hash or any class with attr_reader :passwordFile, :encryption, :key ) </code> {  “passwordFile”: “passwd”,  “encryption”: “aes256”, //“none”  “key”: “kzyE95G6OTkvteywPkhvP0Y9RhM8tZxQMnCOTH7LXrA=” } “`</p>
-
-<h2 id="label-REQUIREMENTS-3A">REQUIREMENTS:</h2>
-
-<h3 id="label-Gem+requires">Gem requires</h3>
-<ul><li>
-<p>require &#39;unix_crypt&#39;</p>
-</li><li>
-<p>require &#39;wikk_aes_256&#39;</p>
-</li></ul>
-
-<h2 id="label-INSTALL-3A">INSTALL:</h2>
-<ul><li>
-<p>sudo gem install unix_crypt wikk_aes_256 wikk_password</p>
-</li></ul>
-
-<h2 id="label-LICENSE-3A">LICENSE:</h2>
-
+rachel = WIKK::Password.new(&#39;rachel&#39;, conf)
+</code></pre>
+<p>###Sample password file entry</p>
+<pre class="code ruby"><code class="ruby">rob:$aes256$cxpzz9BMCOvyqfyngashHA==$Z9qOyqgMa4V7ffnI0NOjIhPv+ObAfhC0vyNPXoR5bbw=
+</code></pre>
+<p>###Sample Configuration file (or equivalent Ruby hash or any class with attr_reader :passwordFile, :encryption, :key )</p>
+<pre class="code ruby"><code class="ruby">{
+  &quot;passwordFile&quot;: &quot;passwd&quot;,
+  &quot;encryption&quot;: &quot;aes256&quot;, //&quot;none&quot;
+  &quot;key&quot;: &quot;kzyE95G6OTkvteywPkhvP0Y9RhM8tZxQMnCOTH7LXrA=&quot;
+}
+</code></pre>
+<h2 id="REQUIREMENTS_">REQUIREMENTS:</h2>
+<p>###Gem requires</p>
+<ul>
+<li>require 'unix_crypt'  (No longer available. Temp fix has been to include this gem's code)</li>
+<li>require 'wikk_aes_256'</li>
+</ul>
+<h2 id="INSTALL_">INSTALL:</h2>
+<ul>
+<li>sudo gem install unix_crypt wikk_aes_256 wikk_password</li>
+</ul>
+<h2 id="LICENSE_">LICENSE:</h2>
 <p>(The MIT License)</p>
-
 <p>Conversion of original wikarekare library to gem</p>
-
-<p>Copyright © 2004-2016</p>
-
-<p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the &#39;Software&#39;), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
-
-<p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
-
-<p>THE SOFTWARE IS PROVIDED &#39;AS IS&#39;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
-</div></div>
+<p>Copyright (c) 2004-2016</p>
+<p>Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:</p>
+<p>The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.</p>
+<p>THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p></div></div>
 
       <div id="footer">
-  Generated on Sun Oct 25 21:46:26 2020 by
-  <a href="http://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.25 (ruby-2.7.1).
+  Generated on Fri Dec 11 21:12:35 2026 by
+  <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
+  0.9.46 (ruby-4.0.10).
 </div>
 
     </div>
