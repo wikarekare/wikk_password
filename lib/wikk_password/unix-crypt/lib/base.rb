@@ -26,7 +26,7 @@ module UnixCrypt
     def self.bit_specified_base64encode(input)
       b64 = './0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
       input = input.bytes.to_a
-      output = ''
+      output = String.new
       byte_indexes.each do |i3, i2, i1|
         b1 = i1 && input[i1] || 0
         b2 = i2 && input[i2] || 0

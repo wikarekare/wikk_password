@@ -6,6 +6,10 @@
 
 ## DESCRIPTION:
 
+Transition gem to deal with older password files for simple checks while testing. 
+
+There is no locking, so it doesn't work with parallel writes. The usecase is for lots of reads, where the underlying test password files rarely change. Write is just there to make sure the test password file format is not corrupted by manual edits.
+
 Reads/writes password file entries of format user:password and provides tests for password validity.
 Works with standard unix password types, clear text for testing, and decryptable AES_256_CBC.
 

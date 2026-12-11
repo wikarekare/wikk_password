@@ -3,7 +3,7 @@ module WIKK
   require 'wikk_aes_256'
   require 'digest/sha2'
   require 'base64'
-  require_relative 'unix-crypt/unix_crypt.rb' # Temp fix, as the original gem has gone away
+  require_relative 'wikk_password/unix-crypt/unix_crypt.rb' # Temp fix, as the original gem has gone away
 
   # READS/WRITES our private password file entries.
   #
@@ -72,7 +72,7 @@ module WIKK
       ignore, encryption, iv, _password = @password.split('$')
       encryption = 'DES' if ignore != '' # No $'s in DES password, so ignore has text.
       case encryption
-      when 'ct' then return ct_password == @password
+      when 'ct' then return encrypt(ct_password, encryption) == @password
       when 'aes256' then return encrypt(ct_password, encryption, iv) == @password
       when 'DES' then return UnixCrypt.valid?(ct_password, @password)
       when 'MD5', '1', 'SHA256', '5', 'SHA512', '6' then return UnixCrypt.valid?(ct_password, @password) # rubocop: disable Lint/DuplicateBranch
@@ -163,7 +163,7 @@ module WIKK
       when 'SHA512', '6' # Unix password digest, which is multiple hashes
         return UnixCrypt::SHA512.build(password)
       when 'ct' # ct == clear text
-        return "$ct$$#{password}"
+        return "$ct$$#{password}"  # Nb. the 3rd $. It is there to match the AES256 output.
       else
         raise ArgumentError, "Unsupported Encryption algorithm #{@config.encryption}"
       end

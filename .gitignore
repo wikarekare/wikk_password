@@ -1,3 +1,4 @@
+.DS_Store
 gitdoc/
 doc/*
 doc/.DS_Store
@@ -9,8 +10,7 @@ test_data/*.out
 .yardoc
 .yard
 History.txt
-.DS_Store
 lib/.DS_Store
 test/.DS_Store
-test/passwd
-test/test.js
+test/conf/passwd
+test/conf/test.js

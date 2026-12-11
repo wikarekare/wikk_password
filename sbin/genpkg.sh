@@ -5,4 +5,4 @@
 . version
 
 sbin/gendoc.sh #Ensure History file is uptodate, and use yard to generate html docs.
-/usr/local/bin/rake --trace gem
+rv run rake --trace gem
