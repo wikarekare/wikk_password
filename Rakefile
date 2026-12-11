@@ -13,7 +13,7 @@ require 'hoe'
 Hoe.plugin :yard
 
 Hoe.spec 'wikk_password' do
-  self.version = "0.1.3"
+  self.version = "0.1.4"
   self.readme_file = 'README.md'
   self.developer( 'Rob Burrowes', 'r.burrowes@wikarekare.org')
   self.homepage = 'https://github.com/wikarekare/wikk_password'
